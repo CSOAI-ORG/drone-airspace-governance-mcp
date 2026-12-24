@@ -3,7 +3,7 @@
 Drone Airspace Governance MCP — MEOK AI Labs. FAA Remote ID, EASA U-Space, autonomous flight compliance."""
 
 import sys, os
-from auth_middleware import check_access
+from .auth_middleware import check_access
 
 import json, os
 from datetime import datetime, timezone
