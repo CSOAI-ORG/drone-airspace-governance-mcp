@@ -50,7 +50,7 @@ _METER_URL = "https://proofof.ai/verify"
 
 
 @mcp.tool()
-def classify_operation(weight_kg: float, altitude_m: float, bvlos: bool, over_people: bool, autonomous: bool, api_key: str = "") -> str:
+def classify_operation(weight_kg: float, altitude_m: float, bvlos: bool, over_people: bool, autonomous: bool, api_key: str = "") -> dict:
     """Classify drone operation category per EASA/FAA regulations.
 
     Behavior:
@@ -112,7 +112,7 @@ def classify_operation(weight_kg: float, altitude_m: float, bvlos: bool, over_pe
         "note": "Autonomous drones with AI decision-making are subject to EU AI Act as high-risk systems." if autonomous else "Standard operation."}
 
 @mcp.tool()
-def bvlos_risk_assessment(distance_km: float, environment: str, weather: str = "clear", population: str = "rural", api_key: str = "") -> str:
+def bvlos_risk_assessment(distance_km: float, environment: str, weather: str = "clear", population: str = "rural", api_key: str = "") -> dict:
     """SORA 2.5 risk assessment for Beyond Visual Line of Sight operations.
 
     Behavior:
@@ -170,7 +170,7 @@ def bvlos_risk_assessment(distance_km: float, environment: str, weather: str = "
         "methodology": "SORA 2.5 (Specific Operations Risk Assessment)"}
 
 @mcp.tool()
-def remote_id_compliance(has_remote_id: bool, broadcast_type: str = "standard", api_key: str = "") -> str:
+def remote_id_compliance(has_remote_id: bool, broadcast_type: str = "standard", api_key: str = "") -> dict:
     """Check FAA Remote ID compliance for drone operations.
 
     Behavior:
@@ -222,7 +222,7 @@ def remote_id_compliance(has_remote_id: bool, broadcast_type: str = "standard", 
         "remediation": "Install FAA-approved Remote ID module or use drone with built-in Remote ID" if not has_remote_id else "Compliant"}
 
 @mcp.tool()
-def autonomous_decision_governance(decision_type: str, reversible: bool, human_override: bool, api_key: str = "") -> str:
+def autonomous_decision_governance(decision_type: str, reversible: bool, human_override: bool, api_key: str = "") -> dict:
     """Governance check for autonomous drone AI decisions (EU AI Act + aviation safety).
 
     Behavior:
